@@ -22,26 +22,18 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        // ✅ Switch from Splash theme to real app theme BEFORE Compose
         setTheme(Theme_GECBAdminApp)
 
         super.onCreate(savedInstanceState)
-
-        // ✅ Initialize Firebase
         FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
             PlayIntegrityAppCheckProviderFactory.getInstance()
         )
-
-
-        // ✅ Optional: Immersive edge-to-edge layout
         enableEdgeToEdge()
 
         setContent {
             GECBAdminAppTheme {
                 val systemUiController = rememberSystemUiController()
                 val background = MaterialTheme.colorScheme.background
-
-                // ✅ Set system bar colors to match theme
                 SideEffect {
                     systemUiController.setSystemBarsColor(
                         color = background,

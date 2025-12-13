@@ -262,97 +262,718 @@ GECBAdminApp/
 
 ---
 
-## 📊 Performance Metrics & Impact
+# 🏗️ GEC-B App Architecture & Diagrams
 
-<div align="center">
-
-### 🚀 **Performance Dashboard**
-
-| **Metric** | **Achievement** | **Industry Standard** | **Our Advantage** |
-|------------|-----------------|----------------------|-------------------|
-| 🚀 **App Launch** | **0.5s** | 2-3s | **5x Faster** |
-| 👥 **Daily Users** | **1000+** | N/A | **100% Adoption** |
-| ⚡ **Uptime** | **99.9%** | 99.5% | **Higher Reliability** |
-| 📬 **Delivery Rate** | **100%** | 95-98% | **Perfect Delivery** |
-| 📱 **Crash Rate** | **< 0.1%** | 1-2% | **20x More Stable** |
-| 💾 **Storage Usage** | **< 50MB** | 100-200MB | **4x More Efficient** |
-
-</div>
-
-### 📈 **Real-World Impact**
-
-- **🎯 Communication Revolution**: Eliminated information silos across 15+ WhatsApp groups
-- **⏱️ Time Savings**: Reduced information search time from 15 minutes to 30 seconds
-- **📚 Academic Efficiency**: 100% on-time schedule updates and notice delivery
-- **🏆 Institutional Recognition**: Selected as official college mobile application
-- **🌱 Scalability**: Architecture supports 10,000+ concurrent users
-
----
-
-## 🛣️ Development Journey
-
-### **6-Month Solo Development Timeline**
+## 📊 Complete System Architecture
 
 ```mermaid
-gantt
-    title GEC-B App Development Timeline
-    dateFormat  YYYY-MM-DD
-    section Research & Design
-    Market Research           :2023-01-01, 2023-01-15
-    UI/UX Design             :2023-01-15, 2023-02-15
-    Architecture Planning    :2023-02-01, 2023-02-28
+graph TB
+    subgraph "Presentation Layer"
+        A[Jetpack Compose UI]
+        B[Material Design 3]
+        C[Navigation Component]
+        D[Custom Widgets]
+    end
     
-    section Core Development
-    Firebase Setup           :2023-03-01, 2023-03-15
-    Admin Panel              :2023-03-15, 2023-04-15
-    User Interface           :2023-04-01, 2023-04-30
+    subgraph "Domain Layer"
+        E[ViewModels]
+        F[Use Cases]
+        G[Business Models]
+        H[Repository Interfaces]
+    end
     
-    section Integration & Testing
-    Feature Integration      :2023-05-01, 2023-05-20
-    Performance Optimization :2023-05-20, 2023-05-31
+    subgraph "Data Layer"
+        I[Repositories]
+        J[Firebase Firestore]
+        K[Firebase Auth]
+        L[Firebase Storage]
+        M[Cloud Messaging FCM]
+        N[Cloudinary CDN]
+    end
     
-    section Deployment
-    Testing & QA            :2023-06-01, 2023-06-15
-    Documentation           :2023-06-15, 2023-06-30
+    A --> E
+    B --> E
+    C --> E
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    I --> K
+    I --> L
+    I --> M
+    I --> N
+    
+    style A fill:#4285F4,stroke:#1967D2,color:#fff
+    style B fill:#4285F4,stroke:#1967D2,color:#fff
+    style C fill:#4285F4,stroke:#1967D2,color:#fff
+    style D fill:#4285F4,stroke:#1967D2,color:#fff
+    style E fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style F fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style G fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style H fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style I fill:#34A853,stroke:#0F9D58,color:#fff
+    style J fill:#FFCA28,stroke:#F9A825,color:#000
+    style K fill:#FFCA28,stroke:#F9A825,color:#000
+    style L fill:#FFCA28,stroke:#F9A825,color:#000
+    style M fill:#FFCA28,stroke:#F9A825,color:#000
+    style N fill:#FFCA28,stroke:#F9A825,color:#000
 ```
 
 ---
 
-## 🚀 Installation & Quick Start
+## 🔄 MVVM Architecture Pattern
 
-### **Prerequisites**
-- Android Studio Arctic Fox or later
-- Kotlin 1.8+
-- Android API Level 24+
-- Firebase Project Setup
-
-### **🔧 Setup Instructions**
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/prahlad0007/GEC-B-App.git
-cd GEC-B-App
-
-# 2. Firebase Configuration
-# Add your google-services.json to app/ directory
-# Configure Firebase Authentication, Firestore, and FCM
-
-# 3. Build Dependencies
-./gradlew build
-
-# 4. Run the application
-./gradlew installDebug
+```mermaid
+graph LR
+    subgraph "VIEW"
+        A1[Composable Screens]
+        A2[UI Components]
+        A3[Navigation]
+    end
+    
+    subgraph "VIEWMODEL"
+        B1[State Management]
+        B2[Business Logic]
+        B3[Event Handling]
+        B4[Data Transformation]
+    end
+    
+    subgraph "MODEL"
+        C1[Repository]
+        C2[Data Sources]
+        C3[Network Calls]
+        C4[Local Cache]
+    end
+    
+    A1 -->|observes| B1
+    A2 -->|observes| B2
+    A3 -->|observes| B3
+    B1 -->|requests| C1
+    B2 -->|requests| C2
+    B3 -->|requests| C3
+    B4 -->|requests| C4
+    C1 -.->|updates| B1
+    C2 -.->|updates| B2
+    
+    style A1 fill:#4285F4,stroke:#1967D2,color:#fff
+    style A2 fill:#4285F4,stroke:#1967D2,color:#fff
+    style A3 fill:#4285F4,stroke:#1967D2,color:#fff
+    style B1 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style B2 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style B3 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style B4 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style C1 fill:#34A853,stroke:#0F9D58,color:#fff
+    style C2 fill:#34A853,stroke:#0F9D58,color:#fff
+    style C3 fill:#34A853,stroke:#0F9D58,color:#fff
+    style C4 fill:#34A853,stroke:#0F9D58,color:#fff
 ```
 
-### **📋 Configuration Checklist**
+---
 
-- [ ] Firebase project created and configured
-- [ ] google-services.json added to project
-- [ ] Firestore database rules configured
-- [ ] Authentication providers enabled
-- [ ] Push notification certificates added
-- [ ] Cloudinary account configured (optional)
+## 📱 Real-time Data Synchronization Flow
 
+```mermaid
+sequenceDiagram
+    participant Admin as Admin Dashboard
+    participant VM as ViewModel
+    participant Repo as Repository
+    participant Firebase as Firebase Firestore
+    participant FCM as Cloud Messaging
+    participant User as User App
+    
+    Admin->>VM: Create/Update Notice
+    VM->>VM: Validate Data
+    VM->>Repo: Upload Notice
+    Repo->>Firebase: Save to Firestore
+    Firebase-->>Repo: Success Response
+    Repo->>FCM: Trigger Notification
+    FCM->>User: Push Notification
+    Firebase->>User: Real-time Update
+    User->>User: UI Auto-Refresh
+    
+    Note over Admin,User: Complete flow takes < 2 seconds
+```
+
+---
+
+## 🎯 Feature Module Architecture
+
+```mermaid
+graph TB
+    subgraph "Notice Management Feature"
+        N1[NoticeScreen.kt]
+        N2[NoticeViewModel.kt]
+        N3[NoticeRepository.kt]
+        N4[NoticeData.kt]
+        
+        N1 --> N2
+        N2 --> N3
+        N3 --> N4
+    end
+    
+    subgraph "Timetable Feature"
+        T1[TimeTable.kt]
+        T2[TimetableViewModel.kt]
+        T3[TimetableRepository.kt]
+        T4[TimetableData.kt]
+        
+        T1 --> T2
+        T2 --> T3
+        T3 --> T4
+    end
+    
+    subgraph "Faculty Feature"
+        F1[Faculty.kt]
+        F2[FacultyViewModel.kt]
+        F3[FacultyRepository.kt]
+        F4[ProfileData.kt]
+        
+        F1 --> F2
+        F2 --> F3
+        F3 --> F4
+    end
+    
+    subgraph "Club Management Feature"
+        C1[CommunityDashboard.kt]
+        C2[ClubViewModel.kt]
+        C3[ClubRepository.kt]
+        C4[ClubData.kt]
+        
+        C1 --> C2
+        C2 --> C3
+        C3 --> C4
+    end
+    
+    N3 --> Firebase[(Firebase)]
+    T3 --> Firebase
+    F3 --> Firebase
+    C3 --> Firebase
+    
+    style N1 fill:#4285F4,stroke:#1967D2,color:#fff
+    style N2 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style N3 fill:#34A853,stroke:#0F9D58,color:#fff
+    style T1 fill:#4285F4,stroke:#1967D2,color:#fff
+    style T2 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style T3 fill:#34A853,stroke:#0F9D58,color:#fff
+    style F1 fill:#4285F4,stroke:#1967D2,color:#fff
+    style F2 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style F3 fill:#34A853,stroke:#0F9D58,color:#fff
+    style C1 fill:#4285F4,stroke:#1967D2,color:#fff
+    style C2 fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style C3 fill:#34A853,stroke:#0F9D58,color:#fff
+```
+
+---
+
+## 🔐 Authentication & Authorization Flow
+
+```mermaid
+graph TB
+    A[User Opens App] --> B{Is Logged In?}
+    B -->|No| C[LoginScreen]
+    B -->|Yes| D{Check Role}
+    
+    C --> E[Email/Password Input]
+    E --> F[Firebase Authentication]
+    F --> G{Auth Success?}
+    G -->|No| H[Show Error]
+    G -->|Yes| D
+    
+    D -->|Admin| I[Admin Dashboard]
+    D -->|Student| J[User Dashboard]
+    
+    I --> K[Full CRUD Access]
+    J --> L[Read-Only Access]
+    
+    K --> M[Manage Notices]
+    K --> N[Manage Faculty]
+    K --> O[Manage Timetable]
+    K --> P[Manage Clubs]
+    
+    L --> Q[View Notices]
+    L --> R[View Faculty]
+    L --> S[View Timetable]
+    L --> T[View Clubs]
+    
+    H --> C
+    
+    style A fill:#90CAF9,stroke:#1976D2
+    style C fill:#4285F4,stroke:#1967D2,color:#fff
+    style I fill:#F44336,stroke:#C62828,color:#fff
+    style J fill:#34A853,stroke:#0F9D58,color:#fff
+    style F fill:#FFCA28,stroke:#F9A825,color:#000
+```
+
+---
+
+## 🌐 Firebase Integration Architecture
+
+```mermaid
+graph TB
+    subgraph "GEC-B Android App"
+        APP[Application Layer]
+    end
+    
+    subgraph "Firebase Services"
+        AUTH[Firebase Authentication]
+        FIRESTORE[Cloud Firestore]
+        STORAGE[Cloud Storage]
+        FCM[Cloud Messaging]
+        ANALYTICS[Firebase Analytics]
+    end
+    
+    subgraph "Data Collections"
+        NOTICES[Notices Collection]
+        FACULTY[Faculty Collection]
+        TIMETABLE[Timetable Collection]
+        EVENTS[Events Collection]
+        CLUBS[Clubs Collection]
+        USERS[Users Collection]
+    end
+    
+    subgraph "External Services"
+        CLOUDINARY[Cloudinary CDN]
+    end
+    
+    APP --> AUTH
+    APP --> FIRESTORE
+    APP --> STORAGE
+    APP --> FCM
+    APP --> ANALYTICS
+    APP --> CLOUDINARY
+    
+    FIRESTORE --> NOTICES
+    FIRESTORE --> FACULTY
+    FIRESTORE --> TIMETABLE
+    FIRESTORE --> EVENTS
+    FIRESTORE --> CLUBS
+    FIRESTORE --> USERS
+    
+    style APP fill:#4285F4,stroke:#1967D2,color:#fff
+    style AUTH fill:#FFCA28,stroke:#F9A825,color:#000
+    style FIRESTORE fill:#FFCA28,stroke:#F9A825,color:#000
+    style STORAGE fill:#FFCA28,stroke:#F9A825,color:#000
+    style FCM fill:#FFCA28,stroke:#F9A825,color:#000
+    style ANALYTICS fill:#FFCA28,stroke:#F9A825,color:#000
+    style CLOUDINARY fill:#3448C5,stroke:#2C3A8C,color:#fff
+```
+
+---
+
+## 📊 User Journey Flow
+
+```mermaid
+journey
+    title Student User Journey in GEC-B App
+    section App Launch
+      Open App: 5: Student
+      Splash Screen: 5: Student
+      Auto Login: 5: Student
+    section Home Dashboard
+      View Latest Notices: 5: Student
+      Check Important Updates: 5: Student
+      See Banner Announcements: 4: Student
+    section Navigation
+      Navigate to Timetable: 5: Student
+      View Class Schedule: 5: Student
+      Check Faculty Details: 4: Student
+    section Engagement
+      Explore Club Activities: 4: Student
+      Browse Event Calendar: 4: Student
+      Contact Faculty: 3: Student
+    section Notifications
+      Receive Push Notification: 5: Student
+      Read New Notice: 5: Student
+      Share with Peers: 4: Student
+```
+
+---
+
+## 🔄 Component Interaction Flow
+
+```mermaid
+graph LR
+    A[User Action] --> B[UI Component]
+    B --> C[Event Handler]
+    C --> D[ViewModel]
+    D --> E[Use Case]
+    E --> F[Repository]
+    F --> G[Firebase API]
+    G --> H[Cloud Firestore]
+    H -.->|Response| G
+    G -.->|Data| F
+    F -.->|Result| E
+    E -.->|Processed Data| D
+    D -.->|State Update| B
+    B -.->|UI Recomposition| I[Updated UI]
+    
+    style A fill:#90CAF9,stroke:#1976D2
+    style B fill:#4285F4,stroke:#1967D2,color:#fff
+    style D fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style F fill:#34A853,stroke:#0F9D58,color:#fff
+    style H fill:#FFCA28,stroke:#F9A825,color:#000
+    style I fill:#4CAF50,stroke:#388E3C,color:#fff
+```
+
+---
+
+## 🎯 Notice Management Complete Flow
+
+```mermaid
+sequenceDiagram
+    participant A as Admin Screen
+    participant VM as NoticeViewModel
+    participant R as NoticeRepository
+    participant F as Firestore
+    participant FCM as Cloud Messaging
+    participant U as User Devices
+    participant UI as User UI
+    
+    A->>VM: createNotice(data)
+    VM->>VM: validateInput()
+    VM->>R: uploadNotice(noticeData)
+    R->>F: collection("notices").add()
+    F-->>R: DocumentReference
+    R->>FCM: sendNotification(topic, data)
+    FCM-->>U: Push Notification
+    F-->>UI: onSnapshot() Listener
+    UI->>UI: UI Recomposition
+    R-->>VM: Success/Failure
+    VM-->>A: Update UI State
+    
+    Note over A,UI: Total Time: < 2 seconds
+```
+
+---
+
+## 🏛️ Multi-Club Management Architecture
+
+```mermaid
+graph TB
+    subgraph "Community Dashboard"
+        CD[CommunityDashboard.kt]
+    end
+    
+    subgraph "Individual Clubs"
+        GDSC[Google Developer Student Clubs]
+        INT64[INT64_T Tech Community]
+        NSS[National Service Scheme]
+        SPORT[Sports Club]
+        CULTURAL[Cultural Club]
+        TPO[Training & Placement Cell]
+    end
+    
+    subgraph "Management Layer"
+        MGD[ManageGDSC.kt]
+        MGI[ManageINT64_T.kt]
+        MGN[ManageNSS.kt]
+        MGS[ManageSportClub.kt]
+        MGC[ManageCulturalClub.kt]
+        MGT[ManageTpoCell.kt]
+        MGE[ManageEvents.kt]
+    end
+    
+    subgraph "Data Layer"
+        CVM[ClubViewModel]
+        CR[ClubRepository]
+        FS[(Firebase Firestore)]
+    end
+    
+    CD --> GDSC
+    CD --> INT64
+    CD --> NSS
+    CD --> SPORT
+    CD --> CULTURAL
+    CD --> TPO
+    
+    MGD --> CVM
+    MGI --> CVM
+    MGN --> CVM
+    MGS --> CVM
+    MGC --> CVM
+    MGT --> CVM
+    MGE --> CVM
+    
+    CVM --> CR
+    CR --> FS
+    
+    style CD fill:#4285F4,stroke:#1967D2,color:#fff
+    style CVM fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style CR fill:#34A853,stroke:#0F9D58,color:#fff
+    style FS fill:#FFCA28,stroke:#F9A825,color:#000
+```
+
+---
+
+## 🚀 Deployment Architecture
+
+```mermaid
+graph TB
+    subgraph "Client Tier"
+        ANDROID[Android App<br/>Kotlin + Jetpack Compose<br/>Min SDK: 24 | Target SDK: 34]
+    end
+    
+    subgraph "Backend Tier - Firebase"
+        AUTH[Firebase Authentication<br/>Email/Password + Roles]
+        FIRESTORE[Cloud Firestore<br/>NoSQL Database]
+        STORAGE[Cloud Storage<br/>Images & Documents]
+        FCM[Cloud Messaging<br/>Push Notifications]
+        HOSTING[Firebase Hosting<br/>Admin Panel Future]
+    end
+    
+    subgraph "CDN Tier"
+        CLOUDINARY[Cloudinary<br/>Media Optimization]
+    end
+    
+    subgraph "Monitoring & Analytics"
+        CRASHLYTICS[Firebase Crashlytics<br/>Error Tracking]
+        ANALYTICS[Firebase Analytics<br/>User Insights]
+        PERFORMANCE[Performance Monitoring<br/>App Speed Metrics]
+    end
+    
+    ANDROID --> AUTH
+    ANDROID --> FIRESTORE
+    ANDROID --> STORAGE
+    ANDROID --> FCM
+    ANDROID --> CLOUDINARY
+    ANDROID --> CRASHLYTICS
+    ANDROID --> ANALYTICS
+    ANDROID --> PERFORMANCE
+    
+    style ANDROID fill:#4285F4,stroke:#1967D2,color:#fff
+    style AUTH fill:#FFCA28,stroke:#F9A825,color:#000
+    style FIRESTORE fill:#FFCA28,stroke:#F9A825,color:#000
+    style STORAGE fill:#FFCA28,stroke:#F9A825,color:#000
+    style FCM fill:#FFCA28,stroke:#F9A825,color:#000
+    style CLOUDINARY fill:#3448C5,stroke:#2C3A8C,color:#fff
+```
+
+---
+
+## 🔒 Security Architecture
+
+```mermaid
+graph TB
+    subgraph "Application Security"
+        A1[ProGuard/R8<br/>Code Obfuscation]
+        A2[SSL Pinning<br/>Network Security]
+        A3[Input Validation<br/>XSS Prevention]
+    end
+    
+    subgraph "Authentication Security"
+        B1[Firebase Auth<br/>Secure Login]
+        B2[Role-Based Access<br/>Admin/User Separation]
+        B3[Session Management<br/>Token Validation]
+    end
+    
+    subgraph "Data Security"
+        C1[Firestore Rules<br/>Read/Write Permissions]
+        C2[Storage Rules<br/>File Access Control]
+        C3[Encrypted Transmission<br/>HTTPS Only]
+    end
+    
+    subgraph "Runtime Security"
+        D1[Root Detection<br/>Device Integrity]
+        D2[API Key Protection<br/>Environment Variables]
+        D3[Secure Preferences<br/>EncryptedSharedPreferences]
+    end
+    
+    USER[User] --> A1
+    A1 --> B1
+    B1 --> C1
+    C1 --> D1
+    
+    A2 --> B2
+    B2 --> C2
+    C2 --> D2
+    
+    A3 --> B3
+    B3 --> C3
+    C3 --> D3
+    
+    style USER fill:#90CAF9,stroke:#1976D2
+    style A1 fill:#F44336,stroke:#C62828,color:#fff
+    style A2 fill:#F44336,stroke:#C62828,color:#fff
+    style A3 fill:#F44336,stroke:#C62828,color:#fff
+    style B1 fill:#FF9800,stroke:#E65100,color:#fff
+    style B2 fill:#FF9800,stroke:#E65100,color:#fff
+    style B3 fill:#FF9800,stroke:#E65100,color:#fff
+    style C1 fill:#4CAF50,stroke:#388E3C,color:#fff
+    style C2 fill:#4CAF50,stroke:#388E3C,color:#fff
+    style C3 fill:#4CAF50,stroke:#388E3C,color:#fff
+```
+
+---
+
+## 📈 Performance Optimization Strategy
+
+```mermaid
+graph LR
+    subgraph "UI Optimization"
+        U1[Lazy Loading]
+        U2[Image Caching]
+        U3[Pagination]
+    end
+    
+    subgraph "Network Optimization"
+        N1[Request Batching]
+        N2[Response Caching]
+        N3[Offline Mode]
+    end
+    
+    subgraph "Memory Optimization"
+        M1[Bitmap Pooling]
+        M2[View Recycling]
+        M3[Memory Leaks Prevention]
+    end
+    
+    subgraph "Database Optimization"
+        D1[Query Optimization]
+        D2[Index Creation]
+        D3[Data Denormalization]
+    end
+    
+    U1 --> FAST[Fast App Performance<br/>0.5s Launch Time<br/>Smooth 60 FPS]
+    U2 --> FAST
+    U3 --> FAST
+    N1 --> FAST
+    N2 --> FAST
+    N3 --> FAST
+    M1 --> FAST
+    M2 --> FAST
+    M3 --> FAST
+    D1 --> FAST
+    D2 --> FAST
+    D3 --> FAST
+    
+    style FAST fill:#4CAF50,stroke:#388E3C,color:#fff,stroke-width:4px
+```
+
+---
+
+## 🔄 CI/CD Pipeline (Future Implementation)
+
+```mermaid
+graph LR
+    A[Git Push] --> B[GitHub Actions]
+    B --> C{Tests Pass?}
+    C -->|Yes| D[Build APK]
+    C -->|No| E[Notify Developer]
+    D --> F[Run Lint Checks]
+    F --> G{Lint Pass?}
+    G -->|Yes| H[Firebase App Distribution]
+    G -->|No| E
+    H --> I[Beta Testing]
+    I --> J{Approved?}
+    J -->|Yes| K[Play Store Deploy]
+    J -->|No| E
+    E --> A
+    
+    style A fill:#90CAF9,stroke:#1976D2
+    style K fill:#4CAF50,stroke:#388E3C,color:#fff
+    style E fill:#F44336,stroke:#C62828,color:#fff
+```
+
+---
+
+## 📊 Data Model Relationships
+
+```mermaid
+erDiagram
+    USERS ||--o{ NOTICES : creates
+    USERS ||--o{ CLUBS : manages
+    USERS {
+        string userId PK
+        string email
+        string name
+        string role
+        timestamp createdAt
+    }
+    
+    NOTICES ||--o{ NOTIFICATIONS : triggers
+    NOTICES {
+        string noticeId PK
+        string title
+        string content
+        string imageUrl
+        timestamp createdAt
+        string createdBy FK
+    }
+    
+    FACULTY ||--o{ DEPARTMENTS : belongs_to
+    FACULTY {
+        string facultyId PK
+        string name
+        string email
+        string phone
+        string department FK
+        string imageUrl
+    }
+    
+    CLUBS ||--o{ EVENTS : organizes
+    CLUBS {
+        string clubId PK
+        string name
+        string description
+        string managerId FK
+    }
+    
+    EVENTS {
+        string eventId PK
+        string title
+        string description
+        timestamp eventDate
+        string clubId FK
+    }
+    
+    TIMETABLE {
+        string timetableId PK
+        string department
+        string semester
+        string day
+        string imageUrl
+    }
+```
+
+---
+
+## 🎨 UI Component Hierarchy
+
+```mermaid
+graph TB
+    MA[MainActivity] --> TH[Theme]
+    TH --> NG[NavGraph]
+    
+    NG --> SS[SplashScreen]
+    NG --> LS[LoginScreen]
+    NG --> RS[RegisterScreen]
+    NG --> BN[BottomNav]
+    
+    BN --> HS[HomeScreen]
+    BN --> NS[NoticeScreen]
+    BN --> TS[TimeTableScreen]
+    BN --> FS[FacultyScreen]
+    BN --> CS[CommunityScreen]
+    
+    CS --> CD[CommunityDashboard]
+    CD --> GDSC[GDSC Screen]
+    CD --> INT[INT64_T Screen]
+    CD --> NSS[NSS Screen]
+    CD --> SC[Sports Club]
+    CD --> CC[Cultural Club]
+    CD --> TPO[TPO Cell]
+    
+    HS --> CB[CustomButton]
+    HS --> CF[CustomTextField]
+    HS --> GC[GradientCard]
+    HS --> RC[ResponsiveCard]
+    
+    style MA fill:#4285F4,stroke:#1967D2,color:#fff
+    style BN fill:#7F52FF,stroke:#5E35B1,color:#fff
+    style CD fill:#34A853,stroke:#0F9D58,color:#fff
+```
 ---
 
 ## 🔮 Future Development Roadmap

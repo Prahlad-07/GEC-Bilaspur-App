@@ -1,8 +1,51 @@
+/**
+ * @author Prahlad Yadav
+ * @version 1.0
+ * @since 2024-12-03
+ */
+import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("com.android.application") version "8.10.1"
-    id("org.jetbrains.kotlin.android") version "2.0.21"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21"
-    id("com.google.gms.google-services")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services)
+}
+
+val secrets = Properties().apply {
+    val secretsFile = rootProject.file("secrets.properties")
+    if (secretsFile.exists()) {
+        secretsFile.inputStream().use { load(it) }
+    }
+}
+
+val secretPlaceholders = setOf("your_cloud_name", "your_api_key", "your_api_secret")
+
+fun secret(key: String, fallback: String = ""): String =
+    secrets.getProperty(key)?.trim()?.takeIf { it.isNotEmpty() && it !in secretPlaceholders } ?: fallback
+
+val missingCloudinarySecrets = listOf("CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET").filter { secret(it).isEmpty() }
+
+if (missingCloudinarySecrets.isNotEmpty()) {
+    logger.warn(
+        "secrets.properties has no ${missingCloudinarySecrets.joinToString()}: deleting banners and " +
+            "managing faculty images or notice PDFs will fail in this build."
+    )
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val missingSecrets = missingCloudinarySecrets
+    doFirst {
+        if (missingSecrets.isNotEmpty()) {
+            throw GradleException(
+                "Release builds need ${missingSecrets.joinToString()} in secrets.properties " +
+                    "(see secrets.properties.example)."
+            )
+        }
+    }
 }
 
 android {
@@ -14,9 +57,13 @@ android {
         minSdk = 31
         targetSdk = 35
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "CLOUDINARY_CLOUD_NAME", "\"${secret("CLOUDINARY_CLOUD_NAME", "dmjori0fh")}\"")
+        buildConfigField("String", "CLOUDINARY_API_KEY", "\"${secret("CLOUDINARY_API_KEY")}\"")
+        buildConfigField("String", "CLOUDINARY_API_SECRET", "\"${secret("CLOUDINARY_API_SECRET")}\"")
     }
 
     buildTypes {
@@ -34,76 +81,60 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    kotlinOptions {
-        jvmTarget = "11"
-    }
-
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 
 dependencies {
-    // ✅ Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
+
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
-    implementation(libs.androidx.navigation.runtime.android)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.extended)
 
-    // ✅ Compose Navigation
-    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation(libs.androidx.navigation.compose)
 
-    // ✅ Firebase BoM (from your request, updated to latest)
-    implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
-    implementation("com.google.firebase:firebase-analytics")
-    implementation("com.google.firebase:firebase-firestore-ktx")
-    implementation("com.google.firebase:firebase-storage-ktx")
-    implementation("com.google.firebase:firebase-auth")
-    implementation("com.google.firebase:firebase-appcheck-debug:17.0.0")
-    implementation("com.google.firebase:firebase-appcheck:17.0.0")
-    implementation("com.google.firebase:firebase-appcheck-debug:17.0.0")
-    implementation("com.google.firebase:firebase-appcheck-playintegrity:17.0.0")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.appcheck.playintegrity)
 
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
 
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.play.services)
 
-    // ✅ Hilt
-    implementation("com.google.dagger:hilt-android:2.50")
-//    kapt("com.google.dagger:hilt-compiler:2.50") // Uncomment if needed
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation(libs.coil.compose)
+    implementation(libs.okhttp)
+    implementation(libs.cloudinary.android)
 
-    // ✅ Coil (image loading)
-    implementation("io.coil-kt:coil-compose:2.6.0")
-
-    // ✅ Optional: Accompanist WebView
-    implementation("com.google.accompanist:accompanist-webview:0.34.0")
-    implementation(libs.androidx.core.splashscreen)
-
-    // ✅ Testing
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
-    debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 
-//    implementation ("com.github.barteksc:android-pdf-viewer:3.2.0-beta.1")
-    // ✅ for Cloudinary-->
-    implementation("com.squareup.okhttp3:okhttp:4.12.0") // or latest
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
-    implementation("com.cloudinary:cloudinary-android:3.0.2")
-
-    implementation ("androidx.compose.material:material-icons-extended:1.7.8")
-    implementation("androidx.compose.material3:material3:1.1.2")
-    implementation(platform("androidx.compose:compose-bom:2024.05.00"))
-    implementation("com.google.accompanist:accompanist-systemuicontroller:0.34.0")
-
-    implementation("androidx.compose.foundation:foundation:1.2.0")
-
-
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

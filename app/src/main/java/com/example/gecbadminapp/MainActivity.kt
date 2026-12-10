@@ -1,48 +1,35 @@
+/**
+ * @author Prahlad Yadav
+ * @version 1.0
+ * @since 2024-12-05
+ */
 package com.example.gecbadminapp
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.SideEffect
-import androidx.navigation.compose.rememberNavController
-import com.example.gecbadminapp.R.style.Theme_GECBAdminApp
-import com.example.gecbadminapp.navigation.NavGraph
-import com.example.gecbadminapp.ui.theme.GECBAdminAppTheme
-import com.google.accompanist.systemuicontroller.rememberSystemUiController
-import com.google.firebase.BuildConfig
-import com.google.firebase.FirebaseApp
-import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
+import com.example.gecbadminapp.presentation.main.MainViewModel
+import com.example.gecbadminapp.presentation.navigation.AppNavHost
+import com.example.gecbadminapp.presentation.theme.GecbTheme
+import com.example.gecbadminapp.presentation.theme.SystemBarsEffect
 import dagger.hilt.android.AndroidEntryPoint
 
-@Suppress("DEPRECATION")
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(Theme_GECBAdminApp)
 
+    private val viewModel: MainViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-            PlayIntegrityAppCheckProviderFactory.getInstance()
-        )
         enableEdgeToEdge()
 
         setContent {
-            GECBAdminAppTheme {
-                val systemUiController = rememberSystemUiController()
-                val background = MaterialTheme.colorScheme.background
-                SideEffect {
-                    systemUiController.setSystemBarsColor(
-                        color = background,
-                        darkIcons = true
-                    )
-                }
-
-                val navController = rememberNavController()
-                NavGraph(navController = navController)
+            GecbTheme {
+                SystemBarsEffect(color = MaterialTheme.colorScheme.background)
+                AppNavHost(startDestination = viewModel.startDestination)
             }
         }
     }

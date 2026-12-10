@@ -1,3 +1,8 @@
+/**
+ * @author Prahlad Yadav
+ * @version 1.0
+ * @since 2024-12-02
+ */
 pluginManagement {
     repositories {
         google {

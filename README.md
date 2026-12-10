@@ -153,111 +153,93 @@ graph TB
 
 ## 📁 Detailed Project Structure
 
+The app is a single Gradle module organised by layer, and by feature inside the presentation layer.
+Dependencies point inwards: `presentation` and `data` depend on `domain`, and `domain` has no Android dependency.
+
 ```
-GECBAdminApp/
-│
-├── 🔐 Admin/
-│   └── screens/
-│       └── Club/                          # Multi-community management
-│           ├── ManageCulturalClub.kt     # Cultural activities & events
-│           ├── ManageEvents.kt           # Campus-wide event coordination
-│           ├── ManageGDSC.kt             # Google Developer Student Clubs
-│           ├── ManageINT64_T.kt          # Technical community management
-│           ├── ManageNSS.kt              # National Service Scheme
-│           ├── ManageSportClub.kt        # Sports & fitness activities
-│           └── ManageTpoCell.kt          # Training & Placement cell
-│       ├── AdminDashboard.kt             # Central admin control panel
-│       ├── ManageBanner.kt               # Dynamic banner management
-│       ├── ManageFaculty.kt              # Faculty directory & profiles
-│       ├── ManageNotice.kt               # Notice creation & distribution
-│       └── ManageTimetable.kt            # Schedule & timetable control
-│
-├── 🎯 Model/                              # Data structures & entities
-│   ├── DashBoardItemModel.kt             # Dashboard component models
-│   ├── NavItem.kt                        # Navigation item definitions
-│   ├── NoticeData.kt                     # Notice & announcement models
-│   ├── ProfileData.kt                    # User profile structures
-│   └── ItemCardData.kt                   # Card component models
-│
-├── 🧭 Navigation/                         # App navigation system
-│   ├── NavItem.kt                        # Navigation item components
-│   └── NavGraph.kt                       # Complete navigation graph
-│
-├── 👥 UserSideScreens/                    # Student-facing interfaces
-│   ├── GECB_Communities/                 # Community engagement hub
-│   │   ├── CommunityDashboard.kt         # Community overview screen
-│   │   ├── CulturalClub.kt              # Cultural activities & updates
-│   │   ├── GDSC.kt                       # GDSC events & resources
-│   │   ├── INT64_T.kt                    # Technical community portal
-│   │   ├── NSS.kt                        # NSS activities & volunteering
-│   │   ├── SportsClub.kt                 # Sports events & achievements
-│   │   └── TpoCell.kt                    # Placement & career services
-│   ├── AboutUs.kt                        # College information & history
-│   ├── BottomNav.kt                      # Bottom navigation component
-│   ├── Community.kt                      # Community selection screen
-│   ├── ContactScreen.kt                  # Contact information & support
-│   ├── Faculty.kt                        # Faculty directory & contacts
-│   ├── Home.kt                           # Main dashboard & announcements
-│   ├── LoginScreen.kt                    # User authentication interface
-│   ├── NoticeScreen.kt                   # Notice board & announcements
-│   ├── RegisterScreen.kt                 # New user registration
-│   ├── SplashScreen.kt                   # App loading & initialization
-│   └── TimeTable.kt                      # Personal schedule viewer
-│
-├── 🧠 ViewModels/                         # Business logic controllers
-│   ├── AdminViewModel.kt                 # Admin panel state management
-│   ├── BannerViewModel.kt                # Banner content management
-│   ├── FacultyViewModel.kt               # Faculty data handling
-│   ├── NoticeViewModel.kt                # Notice distribution logic
-│   ├── TimetableViewModel.kt             # Schedule management
-│   ├── ClubViewModel.kt                  # Community data management
-│   ├── AuthViewModel.kt                  # Authentication & user sessions
-│   └── CommunityViewModel.kt             # Community interaction logic
-│
-├── 🗄️ Repository/                         # Data access layer
-│   ├── AdminRepository.kt                # Admin operations & data
-│   ├── BannerRepository.kt               # Banner content repository
-│   ├── FacultyRepository.kt              # Faculty information access
-│   ├── NoticeRepository.kt               # Notice data management
-│   ├── TimetableRepository.kt            # Schedule data operations
-│   ├── ClubRepository.kt                 # Community data repository
-│   └── AuthRepository.kt                 # Authentication services
-│
-├── 🛠️ Utils/                              # Helper functions & utilities
-│   ├── Constants.kt                      # App-wide constant definitions
-│   ├── ResponsiveCard.kt                 # Responsive card components
-│   ├── ResponsiveUi.kt                   # Adaptive UI utilities
-│   └── ResponsiveUiTemplate.kt           # UI template system
-│
-├── 🎨 ui/theme/                           # Design system & styling
-│   ├── Color.kt                          # Color palette definitions
-│   ├── Dimens.kt                         # Dimension specifications
-│   ├── Shape.kt                          # Shape & border definitions
-│   ├── Theme.kt                          # Main theme configuration
-│   └── Type.kt                           # Typography system
-│
-├── 📱 res/                                # App resources
-│   ├── drawable/                         # Icons, logos, illustrations
-│   ├── raw/                              # Lottie animations & media
-│   └── values/                           # String resources & configs
-│
-├── 🎛️ widget/                             # Custom UI components
-│   ├── CustomButton.kt                   # Branded button components
-│   ├── CustomTextField.kt                # Input field components
-│   ├── LoadingIndicator.kt               # Loading state indicators
-│   └── GradientCard.kt                   # Custom card designs
-│
-├── 🔥 firebase/                           # Firebase integration
-│   ├── FirebaseModule.kt                 # Dependency injection setup
-│   ├── FirestoreService.kt               # Database operations
-│   └── AuthService.kt                    # Authentication services
-│
-├── MainActivity.kt                       # App entry point
-├── build.gradle.kts                      # App-level build configuration
-├── build.gradle.kts                      # Project-level build setup
-├── settings.gradle.kts                   # Gradle settings
-├── libs.versions.toml                    # Dependency version catalog
-└── README.md                             # Project documentation
+GECB_APP/
+├── app/
+│   ├── build.gradle.kts                  # Module build script (Compose, Hilt, KSP, Firebase)
+│   ├── google-services.json              # Firebase project configuration
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── res/                      # Drawables, launcher icons, theme, backup rules
+│       │   └── java/com/example/gecbadminapp/
+│       │       ├── GecbApplication.kt    # Hilt application, runs the start-up initializers
+│       │       ├── MainActivity.kt       # Single activity hosting the navigation graph
+│       │       │
+│       │       ├── core/                 # Helpers shared by every layer
+│       │       │   ├── common/           # Resource, safeCall
+│       │       │   ├── coroutines/       # Dispatcher and scope qualifiers
+│       │       │   ├── initializer/      # AppInitializer contract
+│       │       │   └── util/             # Date formatting, safe intent launchers
+│       │       │
+│       │       ├── di/                   # Hilt modules: app, Firebase, network, repositories, initializers
+│       │       │
+│       │       ├── domain/               # Business layer in plain Kotlin
+│       │       │   ├── model/            # Banner, Faculty, Notice, TimetableEntry, Community...
+│       │       │   ├── repository/       # Repository interfaces
+│       │       │   ├── usecase/          # Multi-step operations: auth/, faculty/, notice/
+│       │       │   └── util/             # TimeSlotParser, DepartmentMatcher
+│       │       │
+│       │       ├── data/                 # Implementations of the domain contracts
+│       │       │   ├── local/            # Session preferences, file reader, bundled content
+│       │       │   ├── mapper/           # Firestore document <-> domain model
+│       │       │   ├── remote/
+│       │       │   │   ├── cloudinary/   # Uploads, signed deletes, URL parsing
+│       │       │   │   ├── firebase/     # App Check initializer
+│       │       │   │   └── firestore/    # Schema constants, snapshot flow helpers
+│       │       │   ├── repository/       # Repository implementations
+│       │       │   └── security/         # Admin credential verifier
+│       │       │
+│       │       └── presentation/         # Compose UI and ViewModels (MVVM)
+│       │           ├── theme/            # Colours, gradients, typography, shapes, system bars
+│       │           ├── navigation/       # Destinations, AppNavHost, UserNavHost
+│       │           ├── common/           # Shared components and effect helpers
+│       │           ├── main/             # MainViewModel (start destination)
+│       │           ├── splash/
+│       │           ├── auth/             # login/, register/
+│       │           ├── user/             # main/, home/, faculty/, notice/, timetable/,
+│       │           │                     # community/, contact/, developer/, settings/
+│       │           └── admin/            # dashboard/, banner/, faculty/, notice/,
+│       │                                 # timetable/, events/
+│       └── test/                         # JVM unit tests: use cases, parsers, signer, formatters
+├── gradle/libs.versions.toml             # Dependency version catalog
+├── build.gradle.kts                      # Project-level build script
+├── settings.gradle.kts
+├── secrets.properties.example            # Template for local API credentials
+└── README.md
+```
+
+### **Screen Anatomy**
+
+Every screen uses the same four files inside its feature package:
+
+| File | Role |
+|---|---|
+| `XRoute.kt` | Stateful entry point: obtains the ViewModel, collects state, handles one-off effects and platform work (toasts, intents, pickers) |
+| `XScreen.kt` | Stateless composable that renders an `XUiState` and reports user actions through callbacks |
+| `XViewModel.kt` | `@HiltViewModel` exposing a `StateFlow<XUiState>` and a `Flow` of one-off effects |
+| `XUiState.kt` | Immutable state and effect definitions |
+
+Larger screens keep their building blocks in a `components/` sub-package.
+
+### **Getting Started**
+
+1. Open the project in Android Studio (JDK 17 or newer, Android SDK 35).
+2. Copy `secrets.properties.example` to `secrets.properties` and fill in the Cloudinary credentials. The file is git-ignored. Without it the app still builds and runs, but deleting banners and uploading or deleting faculty images and notice PDFs are rejected with a clear message.
+3. Run the app on a device or emulator with Android 12 or newer.
+
+```bash
+./gradlew :app:assembleDebug        # build the debug APK
+./gradlew :app:testDebugUnitTest    # run the unit tests
+```
+
+The admin sign-in is verified against a salted SHA-256 digest instead of a password stored in the source code. To change the admin account, generate a new digest and paste it into `ADMIN_DIGEST` in `data/security/AdminCredentialVerifier.kt`:
+
+```bash
+printf '%s' 'gecb.admin.v1|<admin email in lowercase>|<new password>' | shasum -a 256
 ```
 
 ---
